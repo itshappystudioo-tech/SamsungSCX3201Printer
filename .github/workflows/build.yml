@@ -1,21 +1,25 @@
 ﻿name: Build EXE
-
 on:
   push:
-    branches: [ master ]
-
+    branches:
+      - master
 jobs:
   build:
     runs-on: windows-latest
     steps:
-    - uses: actions/checkout@v3
-    - uses: actions/setup-dotnet@v3
-      with:
-        dotnet-version: "6.0.x"
-    - run: dotnet restore
-    - run: dotnet build -c Release
-    - run: dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o publish
-    - uses: actions/upload-artifact@v3
-      with:
-        name: EXE
-        path: publish/SamsungSCX3201Printer.exe
+      - uses: actions/checkout@v4
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 6.0.x
+      - name: Restore
+        run: dotnet restore
+      - name: Build
+        run: dotnet build -c Release --no-restore
+      - name: Publish
+        run: dotnet publish -c Release -r win-x64 --self-contained -p:PublishSingleFile=true -o ./publish
+      - name: Upload EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: SamsungSCX3201Printer
+          path: publish/SamsungSCX3201Printer.exe
