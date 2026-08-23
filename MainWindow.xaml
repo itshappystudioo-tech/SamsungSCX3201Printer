@@ -1,0 +1,286 @@
+<Window x:Class="SamsungSCX3201Printer.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SamsungSCX3201Printer"
+        xmlns:converters="clr-namespace:SamsungSCX3201Printer.Converters"
+        mc:Ignorable="d"
+        Title="Samsung SCX-3201 Universal Printer Controller" 
+        Height="750" Width="1100"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource BackgroundBrush}"
+        FontFamily="Segoe UI, Microsoft Sans Serif"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+        <converters:PercentageConverter x:Key="PercentageConverter"/>
+        <converters:BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+        <converters:BoolToColorConverter x:Key="BoolToColorConverter"/>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Background="{StaticResource PrimaryBrush}" Padding="20,16">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Orientation="Horizontal" Grid.Column="0">
+                    <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="32" 
+                               Foreground="White" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                    <StackPanel>
+                        <TextBlock Text="Samsung SCX-3201" FontSize="22" FontWeight="Bold" 
+                                   Foreground="White"/>
+                        <TextBlock Text="Universal Printer Controller" FontSize="13" 
+                                   Foreground="#B0C4FF" Margin="0,2,0,0"/>
+                    </StackPanel>
+                </StackPanel>
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Ellipse Width="12" Height="12" Fill="{Binding IsPrinterConnected, Converter={StaticResource BoolToColorConverter}}" 
+                             Margin="0,0,8,0" VerticalAlignment="Center"/>
+                    <TextBlock Text="{Binding ConnectionStatus}" Foreground="White" FontSize="13" 
+                               VerticalAlignment="Center" FontWeight="SemiBold"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Quick Actions Bar -->
+        <Border Grid.Row="1" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,0,0,1" Padding="16">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="&#xE7B8;  Software Photocopy" Style="{StaticResource AccentButtonStyle}" 
+                        Click="SoftwarePhotocopy_Click" Margin="0,0,12,0"/>
+                <Button Content="&#xE7B4;  Scan Document" Style="{StaticResource PrimaryButtonStyle}" 
+                        Click="ScanDocument_Click" Margin="0,0,12,0"/>
+                <Button Content="&#xE7C5;  Print Image" Style="{StaticResource PrimaryButtonStyle}" 
+                        Click="PrintImage_Click" Margin="0,0,12,0"/>
+                <Button Content="&#xE72C;  Refresh Device" Background="#F3F4F6" Foreground="#374151" 
+                        Padding="16,12" BorderThickness="0" Cursor="Hand" Click="RefreshDevice_Click">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Left Column: Settings -->
+                <StackPanel Grid.Column="0" Margin="0,0,10,0">
+                    <!-- Device Info -->
+                    <GroupBox Header="Device Status">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="120"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Printer:" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4"/>
+                            <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding SelectedPrinterName}" 
+                                       Foreground="{StaticResource TextPrimaryBrush}" FontWeight="SemiBold" Margin="0,4"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="USB Status:" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4"/>
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding UsbStatus}" 
+                                       Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="VID/PID:" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4"/>
+                            <TextBlock Grid.Row="2" Grid.Column="1" Text="VID_04E8 / PID_3441" 
+                                       Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Driver:" FontWeight="SemiBold" 
+                                       Foreground="{StaticResource TextSecondaryBrush}" Margin="0,4"/>
+                            <TextBlock Grid.Row="3" Grid.Column="1" Text="Samsung SCX-3201 Series" 
+                                       Foreground="{StaticResource TextPrimaryBrush}" Margin="0,4"/>
+                        </Grid>
+                    </GroupBox>
+
+                    <!-- Toner & Darkness Control -->
+                    <GroupBox Header="Darkness / Toner Control">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                <CheckBox x:Name="chkTonerSave" Content="Toner Save Mode (Eco Mode)" 
+                                          IsChecked="{Binding Settings.TonerSaveMode}" 
+                                          FontWeight="SemiBold" Foreground="{StaticResource TextPrimaryBrush}"
+                                          VerticalAlignment="Center"/>
+                                <TextBlock Text="Recommended" Foreground="{StaticResource SuccessBrush}" 
+                                           FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center" FontStyle="Italic"/>
+                            </StackPanel>
+
+                            <CheckBox x:Name="chkEcoMode" Content="Force Low-Toner Density Print" 
+                                      IsChecked="{Binding Settings.EcoMode}" 
+                                      Margin="0,0,0,16" FontWeight="SemiBold"/>
+
+                            <TextBlock Text="Lightness / Brightness (-50% Darker to +50% Lighter)" 
+                                       FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="-50" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                <Slider Grid.Column="1" x:Name="sliderLightness" Minimum="-50" Maximum="50" 
+                                        Value="{Binding Settings.LightnessPercent}" TickPlacement="BottomRight"/>
+                                <TextBlock Grid.Column="2" Text="+50" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <TextBlock Text="{Binding Settings.LightnessPercent, Converter={StaticResource PercentageConverter}}" 
+                                       HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}" 
+                                       Margin="0,0,0,12"/>
+
+                            <TextBlock Text="Contrast (-50% Low to +50% High)" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <Grid Margin="0,0,0,8">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="30"/>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="30"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBlock Grid.Column="0" Text="-50" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11"/>
+                                <Slider Grid.Column="1" x:Name="sliderContrast" Minimum="-50" Maximum="50" 
+                                        Value="{Binding Settings.ContrastPercent}" TickPlacement="BottomRight"/>
+                                <TextBlock Grid.Column="2" Text="+50" Foreground="{StaticResource TextSecondaryBrush}" FontSize="11" HorizontalAlignment="Right"/>
+                            </Grid>
+                            <TextBlock Text="{Binding Settings.ContrastPercent, Converter={StaticResource PercentageConverter}}" 
+                                       HorizontalAlignment="Center" FontWeight="Bold" Foreground="{StaticResource PrimaryBrush}"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Print Quality -->
+                    <GroupBox Header="Print Quality">
+                        <StackPanel>
+                            <TextBlock Text="DPI Resolution" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cmbDpi" SelectedValue="{Binding Settings.PrintQuality}" Margin="0,0,0,12">
+                                <ComboBoxItem Content="300 DPI (Draft / Fast)" Tag="300"/>
+                                <ComboBoxItem Content="600 DPI (Normal)" Tag="600"/>
+                                <ComboBoxItem Content="1200 DPI (High Quality)" Tag="1200"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Copies" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <Slider x:Name="sliderCopies" Minimum="1" Maximum="50" Value="{Binding Settings.Copies}" 
+                                    TickPlacement="BottomRight" Margin="0,0,0,4"/>
+                            <TextBlock Text="{Binding Settings.Copies}" HorizontalAlignment="Center" FontWeight="Bold"/>
+                        </StackPanel>
+                    </GroupBox>
+                </StackPanel>
+
+                <!-- Right Column: Paper & Scan Settings -->
+                <StackPanel Grid.Column="1" Margin="10,0,0,0">
+                    <!-- Paper Size -->
+                    <GroupBox Header="Custom Paper Size">
+                        <StackPanel>
+                            <ComboBox x:Name="cmbPaperSize" SelectedValue="{Binding Settings.PaperSizeName}" 
+                                      Margin="0,0,0,12" SelectionChanged="cmbPaperSize_SelectionChanged">
+                                <ComboBoxItem Content="A4 (210 x 297 mm)" Tag="A4"/>
+                                <ComboBoxItem Content="A5 (148 x 210 mm)" Tag="A5"/>
+                                <ComboBoxItem Content="Letter (216 x 279 mm)" Tag="Letter"/>
+                                <ComboBoxItem Content="Legal (216 x 356 mm)" Tag="Legal"/>
+                                <ComboBoxItem Content="Medical Rx Slip (Custom)" Tag="Custom"/>
+                                <ComboBoxItem Content="Invoice (Custom)" Tag="Custom"/>
+                                <ComboBoxItem Content="Custom Size" Tag="Custom"/>
+                            </ComboBox>
+
+                            <StackPanel x:Name="customSizePanel" Visibility="Collapsed">
+                                <Grid Margin="0,0,0,8">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Width (mm):" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox Grid.Column="1" x:Name="txtWidth" Text="{Binding Settings.PaperWidthMm}" />
+                                </Grid>
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="Height (mm):" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                    <TextBox Grid.Column="1" x:Name="txtHeight" Text="{Binding Settings.PaperHeightMm}" />
+                                </Grid>
+                            </StackPanel>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                                <RadioButton x:Name="rbPortrait" Content="Portrait" IsChecked="True" Margin="0,0,16,0"
+                                             Checked="Orientation_Checked"/>
+                                <RadioButton x:Name="rbLandscape" Content="Landscape" Checked="Orientation_Checked"/>
+                            </StackPanel>
+
+                            <CheckBox x:Name="chkDuplex" Content="Duplex (Double-sided)" 
+                                      IsChecked="{Binding Settings.Duplex}" Margin="0,12,0,0"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Scan Settings -->
+                    <GroupBox Header="Scanner Settings">
+                        <StackPanel>
+                            <TextBlock Text="Scan DPI" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cmbScanDpi" SelectedIndex="1" Margin="0,0,0,12">
+                                <ComboBoxItem Content="150 DPI (Preview)" Tag="150"/>
+                                <ComboBoxItem Content="300 DPI (Standard)" Tag="300"/>
+                                <ComboBoxItem Content="600 DPI (High)" Tag="600"/>
+                            </ComboBox>
+
+                            <TextBlock Text="Scan Mode" FontWeight="SemiBold" Margin="0,0,0,4"/>
+                            <ComboBox x:Name="cmbScanMode" SelectedIndex="0" Margin="0,0,0,12">
+                                <ComboBoxItem Content="Black &amp; White (Toner Save)" Tag="bw"/>
+                                <ComboBoxItem Content="Grayscale" Tag="gray"/>
+                                <ComboBoxItem Content="Color" Tag="color"/>
+                            </ComboBox>
+
+                            <CheckBox x:Name="chkAutoPrint" Content="Auto-print after scan (Software Copy)" 
+                                      IsChecked="True" Margin="0,0,0,0" FontWeight="SemiBold"/>
+                        </StackPanel>
+                    </GroupBox>
+
+                    <!-- Preview Panel -->
+                    <GroupBox Header="Scan Preview">
+                        <Border Background="#F3F4F6" BorderBrush="#E5E7EB" BorderThickness="1" 
+                                CornerRadius="8" Height="200" HorizontalAlignment="Stretch">
+                            <Image x:Name="imgPreview" Stretch="Uniform" Margin="8"/>
+                        </Border>
+                    </GroupBox>
+                </StackPanel>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Footer Status -->
+        <Border Grid.Row="3" Background="White" BorderBrush="#E5E7EB" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Grid.Column="0" x:Name="txtStatus" Text="Ready" Foreground="{StaticResource TextSecondaryBrush}" 
+                           FontSize="12"/>
+                <TextBlock Grid.Column="1" Text="v1.0.0 | Samsung SCX-3201 Controller" 
+                           Foreground="#9CA3AF" FontSize="11"/>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
